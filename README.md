@@ -2,6 +2,16 @@
 
 A scroll-along 3D lesson for kids on solar and lunar eclipses, in Thai and English.
 
+**Live site:** https://hide-and-seek-in-the-sky.vercel.app (Thai at
+[/th](https://hide-and-seek-in-the-sky.vercel.app/th), English at
+[/en](https://hide-and-seek-in-the-sky.vercel.app/en))
+
+<p align="center">
+  <a href="https://hide-and-seek-in-the-sky.vercel.app/en">
+    <img src="docs/demo.webp" width="800" alt="Scrolling from the opening view to the Moon's shadow on Earth, a total solar eclipse seen from the ground, and the red Moon of a lunar eclipse">
+  </a>
+</p>
+
 Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
 
 The Sun, Earth and Moon play out each idea as you scroll:
@@ -13,7 +23,34 @@ The Sun, Earth and Moon play out each idea as you scroll:
 - a lunar eclipse and the blood moon
 - why eclipses don't happen every month
 
-It ends with a playground where you move the Moon yourself, a short quiz, and a link to NARIT for real eclipse dates.
+It ends with a playground where you move the Moon yourself, a short quiz, and a link to NARIT, Thailand's national astronomy institute, for upcoming sky events.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/solar-shadow.jpg" alt="Solar eclipse from space: the Moon's shadow cone reaching Earth"></td>
+    <td width="50%"><img src="docs/screenshots/total-eclipse.jpg" alt="A total solar eclipse seen from the ground, with the corona above hills and a chedi"></td>
+  </tr>
+  <tr>
+    <td align="center">The Moon's shadow lands on Earth</td>
+    <td align="center">Totality, seen from the ground</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/blood-moon.jpg" alt="Lunar eclipse: the Moon turned coppery red inside Earth's shadow"></td>
+    <td width="50%"><img src="docs/screenshots/playground-th.jpg" alt="The playground in Thai, with the Moon moved to new moon in eclipse season"></td>
+  </tr>
+  <tr>
+    <td align="center">Why the Moon turns red</td>
+    <td align="center">Move the Moon yourself (Thai)</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-hero.jpg" width="260" alt="Opening page on a phone, in Thai">
+  &nbsp;
+  <img src="docs/screenshots/mobile-total.jpg" width="260" alt="Total solar eclipse step on a phone, in Thai">
+</p>
 
 ## How it works
 
@@ -83,7 +120,20 @@ src/
     keys.ts          scene keys: camera, Moon position, shadows, sky
     space.ts         sizes, distances, eclipse geometry
     models.ts        Hyper3D model slots
+public/og/           link-preview cards, one per language
+docs/                demo animation and screenshots for this README
 ```
+
+## Deployment
+
+GitHub Actions runs lint, format and type checks on every push, then deploys
+to Vercel: `main` goes to production at https://hide-and-seek-in-the-sky.vercel.app,
+and any other branch gets a preview link, shown on the run and in the commit's
+deployments. The workflow needs a `VERCEL_TOKEN` repository secret. Vercel's
+own Git deployments are turned off in `vercel.json` so each push builds once.
+
+Shared links show a large preview card in Thai or English, drawn on the site's
+own total-eclipse view.
 
 ## Credits
 

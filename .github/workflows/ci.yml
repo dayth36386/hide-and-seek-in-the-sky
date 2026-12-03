@@ -16,6 +16,7 @@ env:
   # Project identifiers, not credentials. The token lives in the VERCEL_TOKEN secret.
   VERCEL_ORG_ID: team_UFyQgHxVAo7bpBpV4SOqqJM1
   VERCEL_PROJECT_ID: prj_PAiRSGH2i9y9Lksi5FGcUXqij9L2
+  PRODUCTION_URL: https://hide-and-seek-in-the-sky.vercel.app
 
 jobs:
   check:
@@ -68,12 +69,8 @@ jobs:
         id: deploy
         run: |
           if [ "$TARGET" = production ]; then
-            deployment=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
-            # the shortest alias is the project's own address, e.g. https://<project>.vercel.app
-            url=$(vercel inspect "$deployment" --token="$VERCEL_TOKEN" 2>&1 \
-              | grep -oE 'https://[a-z0-9.-]+\.vercel\.app' | sort -u \
-              | awk '{ print length, $0 }' | sort -n | head -n 1 | cut -d' ' -f2)
-            url=${url:-$deployment}
+            vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+            url="$PRODUCTION_URL"
           else
             url=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")
           fi
