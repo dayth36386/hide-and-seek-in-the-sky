@@ -110,6 +110,7 @@ export function withEclipseShadow<T extends THREE.MeshStandardMaterial>(
 /* ------------------------------------------------------------------ the Sun's surface */
 
 const NOISE = /* glsl */ `
+// hash after Inigo Quilez
 float h31(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vnoise(vec3 x) {
   vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
@@ -272,6 +273,7 @@ varying vec2 vUv;
 
 ${NOISE}
 
+// hash after The Art of Code (Martijn Steinrucken)
 float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
 float discOverlap(float r1, float r2, float d) {

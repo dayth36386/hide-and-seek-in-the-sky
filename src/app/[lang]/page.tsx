@@ -12,6 +12,7 @@ import {
   SAFETY,
 } from "@/lib/content";
 import { hasLang, UI, type Lang } from "@/lib/i18n";
+import { AUTHOR } from "@/lib/site";
 
 function StepSection({ index, lang }: { index: number; lang: Lang }) {
   const lesson = LESSONS[index];
@@ -248,6 +249,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {t.again}
               </a>
             </div>
+            <p className="mt-10 text-sm text-muted">
+              {t.madeBy}{" "}
+              <a
+                className="text-ink underline decoration-muted/60 underline-offset-4 hover:decoration-ink"
+                href={AUTHOR.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {AUTHOR.name}
+              </a>
+            </p>
           </div>
         </div>
       </section>

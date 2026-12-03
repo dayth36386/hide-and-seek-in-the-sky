@@ -67,6 +67,7 @@ const th = {
   finaleLink: "ดูวันเกิดอุปราคาที่ สดร.",
   skip: "ข้ามไปที่เนื้อหา",
   again: "ดูใหม่ตั้งแต่ต้น",
+  madeBy: "ทำโดย",
 };
 
 const en: typeof th = {
@@ -127,6 +128,7 @@ const en: typeof th = {
   finaleLink: "Eclipse dates from NARIT",
   skip: "Skip to content",
   again: "Watch from the start",
+  madeBy: "Made by",
 };
 
 export const UI = { th, en };

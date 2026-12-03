@@ -2,6 +2,8 @@
 
 A scroll-along 3D lesson for kids on solar and lunar eclipses, in Thai and English.
 
+Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
+
 The Sun, Earth and Moon play out each idea as you scroll:
 
 - the three friends
@@ -63,6 +65,8 @@ The site finds the file at build time, scales it to fit, and leaves the slot emp
 
 Keep the file small (a few MB). Decimating in Blender before saving helps phones.
 
+Models you generate are covered by your Hyper3D plan's terms. Check them before publishing the site.
+
 ## Project layout
 
 ```
@@ -80,3 +84,15 @@ src/
     space.ts         sizes, distances, eclipse geometry
     models.ts        Hyper3D model slots
 ```
+
+## Credits
+
+Thank you to the people whose work this site builds on.
+
+- **Coastlines** come from [Natural Earth](https://www.naturalearthdata.com) (public domain), version 4.1.0. They're packaged as TopoJSON by [world-atlas](https://github.com/topojson/world-atlas) and read with [topojson-client](https://github.com/topojson/topojson-client), both by Mike Bostock (ISC).
+- **Fonts** are [Mali](https://fonts.google.com/specimen/Mali) by Cadson Demak and [IBM Plex Sans Thai Looped](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai+Looped) by IBM. Both use the SIL Open Font License 1.1 and are served through `next/font`.
+- **Shader noise.** Two short hash functions in [shaders.ts](src/components/shaders.ts) follow well-known snippets: `h31` from [Inigo Quilez](https://iquilezles.org) and `hash21` from The Art of Code (Martijn Steinrucken).
+- **3D and effects** use [three.js](https://threejs.org), [React Three Fiber](https://github.com/pmndrs/react-three-fiber) and [drei](https://github.com/pmndrs/drei) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib). The starfield behind the scene is drei's `Stars`.
+- **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
+
+Everything else was written for this project: the code, the shaders and painted textures, the illustrations, and the lessons in Thai and English.

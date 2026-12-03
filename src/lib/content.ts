@@ -43,8 +43,8 @@ export const LESSONS: Section[] = [
         key: "moon",
         title: { th: "ดวงจันทร์", en: "The Moon" },
         body: {
-          th: "ดวงจันทร์ไม่มีแสงในตัวเอง ที่เห็นสว่างเพราะสะท้อนแสงอาทิตย์ มันโคจรรอบโลกครบรอบในราว 29 วันครึ่ง",
-          en: "The Moon makes no light of its own. It shines because sunlight bounces off it. It travels all the way around Earth in about 29½ days.",
+          th: "ดวงจันทร์ไม่มีแสงในตัวเอง ที่เห็นสว่างเพราะสะท้อนแสงอาทิตย์ มันโคจรรอบโลก และกลับมาอยู่ระหว่างโลกกับดวงอาทิตย์อีกครั้งทุกราว 29 วันครึ่ง",
+          en: "The Moon makes no light of its own. It shines because sunlight bounces off it. It travels around Earth and comes back between Earth and the Sun about every 29½ days.",
         },
       },
     ],

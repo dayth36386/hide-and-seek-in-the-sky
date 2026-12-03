@@ -7,6 +7,7 @@ import SceneLayer from "@/components/SceneLayer";
 import ScrollDirector from "@/components/ScrollDirector";
 import { hasLang, LANGS, UI } from "@/lib/i18n";
 import { availableModels } from "@/lib/models";
+import { AUTHOR } from "@/lib/site";
 
 // Mali: rounded, hand-drawn letters made for young readers, in Thai and Latin
 const mali = Mali({
@@ -35,6 +36,8 @@ export async function generateMetadata({
   return {
     title,
     description,
+    authors: [AUTHOR],
+    creator: AUTHOR.name,
     alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en" } },
     openGraph: {
       type: "website",
