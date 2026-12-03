@@ -201,7 +201,9 @@ export function coneMaterial(color: string, rim: string) {
       varying vec3 vN;
       varying vec3 vV;
       void main() {
-        float facing = abs(dot(normalize(vN), normalize(vV)));
+        // clamp: rounding can push the dot product a hair past 1, and pow() of a negative number is NaN,
+        // which the bloom pass would spread into a whole black frame
+        float facing = clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
         float rim = pow(1.0 - facing, 2.5);
         float along = (1.0 - smoothstep(0.55, 1.0, vT)) * smoothstep(0.0, 0.04, vT);
         vec3 col = mix(uColor, uRim, rim);
