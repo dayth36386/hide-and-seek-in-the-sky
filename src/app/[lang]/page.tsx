@@ -1,0 +1,256 @@
+import { notFound } from "next/navigation";
+import Playground from "@/components/Playground";
+import Quiz from "@/components/Quiz";
+import StepPanel from "@/components/StepPanel";
+import {
+  COMPARE,
+  COMPARE_TITLE,
+  FINALE,
+  LESSONS,
+  PLAY,
+  QUIZ_TITLE,
+  SAFETY,
+} from "@/lib/content";
+import { hasLang, UI, type Lang } from "@/lib/i18n";
+
+function StepSection({ index, lang }: { index: number; lang: Lang }) {
+  const lesson = LESSONS[index];
+  const n = lesson.steps?.length ?? 0;
+  return (
+    <section
+      id={lesson.id}
+      data-section={index}
+      aria-label={lesson.title[lang]}
+      className="relative"
+      style={{ height: `${n * 75 + 100}svh` }}
+    >
+      <div className="sticky top-0 flex h-svh items-end pb-[5vh] md:items-center-safe md:py-20 short:pt-20 short:pb-4">
+        <div className="page-grid">
+          <StepPanel index={index} lang={lang} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Side view of a pinhole viewer: the bitten Sun shines through a hole and lands upside down on paper. */
+function Pinhole({ lang }: { lang: Lang }) {
+  return (
+    <figure className="pinhole mt-6">
+      <svg
+        viewBox="0 0 340 200"
+        className="w-full max-w-[26rem]"
+        role="img"
+        aria-label={SAFETY.caption[lang]}
+      >
+        <defs>
+          <mask id="bite-sky">
+            <rect width="340" height="200" fill="white" />
+            <circle cx="304" cy="40" r="19" fill="black" />
+          </mask>
+          <mask id="bite-paper">
+            <rect width="340" height="200" fill="white" />
+            <circle cx="46" cy="160" r="17" fill="black" />
+          </mask>
+        </defs>
+        {/* rays cross at the hole */}
+        <g
+          stroke="#ffc23d"
+          strokeWidth="1.5"
+          strokeDasharray="5 5"
+          opacity="0.7"
+        >
+          <line x1="290" y1="30" x2="58" y2="174" />
+          <line x1="290" y1="70" x2="58" y2="126" />
+        </g>
+        <circle cx="290" cy="50" r="21" fill="#ffc23d" mask="url(#bite-sky)" />
+        {/* card with the pinhole */}
+        <rect x="176" y="40" width="9" height="56" rx="3" fill="#dfe3ff" />
+        <rect x="176" y="104" width="9" height="56" rx="3" fill="#dfe3ff" />
+        {/* paper screen, facing us */}
+        <rect x="10" y="108" width="96" height="84" rx="8" fill="#f6f2ff" />
+        <circle
+          cx="58"
+          cy="150"
+          r="19"
+          fill="#ff9d2e"
+          mask="url(#bite-paper)"
+        />
+        <text x="181" y="26" textAnchor="middle" className="svg-note">
+          {SAFETY.card[lang]}
+        </text>
+        <text x="58" y="98" textAnchor="middle" className="svg-note">
+          {SAFETY.paper[lang]}
+        </text>
+      </svg>
+      <figcaption className="mt-2 text-sm text-muted">
+        {SAFETY.caption[lang]}
+      </figcaption>
+    </figure>
+  );
+}
+
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLang(lang)) notFound();
+  const t = UI[lang];
+
+  return (
+    <main id="top" className="relative z-10">
+      <section
+        data-key="hero"
+        className="flex min-h-svh items-end pb-[10vh] md:items-center md:pb-0"
+      >
+        <div className="page-grid">
+          <div className="reading col-span-full md:col-span-7 lg:col-span-6">
+            <h1 className="display-1">
+              {t.heroLines.map((line) => (
+                <span key={line.join()} className="block">
+                  {line.join(" ")}
+                </span>
+              ))}
+            </h1>
+            <p className="lede mt-5 max-w-[34rem]">{t.heroBody}</p>
+            <div className="mt-8">
+              <a className="btn btn-sun" href="#friends">
+                {t.start}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {[0, 1, 2, 3].map((i) => (
+        <StepSection key={i} index={i} lang={lang} />
+      ))}
+
+      <section
+        id="safety"
+        data-key="safety"
+        aria-labelledby="safety-title"
+        className="flex min-h-svh items-end pt-24 pb-[6vh] md:items-center md:pb-16"
+      >
+        <div className="page-grid">
+          <div className="reading col-span-full md:col-span-6 lg:col-span-5">
+            <h2 id="safety-title" className="display-2 text-sun">
+              {SAFETY.title[lang]}
+            </h2>
+            <p className="lede mt-3">{SAFETY.intro[lang]}</p>
+            <ul className="tips mt-4">
+              {SAFETY.tips.map((tip) => (
+                <li key={tip.en}>{tip[lang]}</li>
+              ))}
+            </ul>
+            <Pinhole lang={lang} />
+          </div>
+        </div>
+      </section>
+
+      {[4, 5, 6].map((i) => (
+        <StepSection key={i} index={i} lang={lang} />
+      ))}
+
+      <section
+        id="compare"
+        data-key="compare"
+        aria-labelledby="compare-title"
+        className="flex min-h-svh items-end pt-24 pb-[6vh] md:items-center md:pb-16"
+      >
+        <div className="page-grid">
+          <div className="reading col-span-full md:col-span-7 lg:col-span-6">
+            <h2 id="compare-title" className="display-2">
+              {COMPARE_TITLE[lang]}
+            </h2>
+            <table className="compare mt-6">
+              <caption className="sr-only">{t.compare.caption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">{t.compare.topic}</span>
+                  </th>
+                  <th scope="col" className="text-sun">
+                    {t.compare.solar}
+                  </th>
+                  <th scope="col" className="text-copper">
+                    {t.compare.lunar}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.map((row) => (
+                  <tr key={row.q.en}>
+                    <th scope="row">{row.q[lang]}</th>
+                    <td>{row.solar[lang]}</td>
+                    <td>{row.lunar[lang]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="play"
+        data-key="play"
+        aria-labelledby="play-title"
+        className="flex min-h-svh items-end pt-24 pb-[5vh] md:items-center md:pb-16"
+      >
+        <div className="page-grid">
+          <div className="reading col-span-full md:col-span-6 lg:col-span-5">
+            <h2 id="play-title" className="display-2">
+              {PLAY.title[lang]}
+            </h2>
+            <p className="lede mt-3">{PLAY.intro[lang]}</p>
+            <Playground lang={lang} />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="quiz"
+        data-key="quiz"
+        aria-labelledby="quiz-title"
+        className="flex min-h-svh items-center pt-24 pb-16"
+      >
+        <div className="page-grid">
+          <div className="reading col-span-full md:col-span-8 lg:col-span-7">
+            <h2 id="quiz-title" className="display-2">
+              {QUIZ_TITLE[lang]}
+            </h2>
+            <Quiz lang={lang} />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="finale"
+        data-key="finale"
+        aria-labelledby="finale-title"
+        className="flex min-h-svh items-end pt-24 pb-[10vh] md:items-center md:pb-0"
+      >
+        <div className="page-grid">
+          <div className="reading col-span-full md:col-span-6 lg:col-span-5">
+            <h2 id="finale-title" className="display-1">
+              {FINALE.title[lang]}
+            </h2>
+            <p className="lede mt-4">{FINALE.body[lang]}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                className="btn btn-sun"
+                href="https://www.narit.or.th"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t.finaleLink}
+              </a>
+              <a className="btn btn-line" href="#top">
+                {t.again}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

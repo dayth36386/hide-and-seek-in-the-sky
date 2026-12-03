@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+/* Laptop screens with little height, where the sticky panels have to tighten up to fit under the header */
+@custom-variant short (@media (min-width: 48rem) and (max-height: 50rem));
+
+/* A night sky that is indigo, never black, and the colours of the three friends plus the blood moon. */
+@theme {
+  --color-space: #0e0b2b; /* page and stage */
+  --color-ink: #f6f2ff; /* primary text */
+  --color-muted: #b7b1e3; /* secondary text */
+  --color-sun: #ffc23d; /* the Sun: buttons, current step */
+  --color-moon: #dfe3ff;
+  --color-earth: #4fd1c5; /* right answers, Earth's air */
+  --color-copper: #ff7a59; /* the blood moon, wrong answers */
+
+  --font-display: var(--font-mali), ui-rounded, sans-serif;
+  --font-sans: var(--font-plex-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-space);
+  color: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+p,
+li,
+td,
+th {
+  text-wrap: pretty;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75; /* Thai stacks vowels and tone marks above and below the line */
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-space);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+    color: var(--color-space);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* Band of night sky between the 3D stage and the text, so every line sits on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-space) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-space) 86%, transparent) 44%,
+      transparent 66%
+    );
+  }
+  @media (min-width: 768px) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(52rem, 60vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-space) 90%, transparent) 0%,
+        color-mix(in srgb, var(--color-space) 78%, transparent) 58%,
+        transparent 100%
+      );
+    }
+  }
+
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-space) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-space) 55%, transparent) 65%,
+      transparent 100%
+    );
+    padding-bottom: 1.25rem;
+  }
+
+  .nav-link {
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .reading {
+    text-shadow: 0 1px 16px
+      color-mix(in srgb, var(--color-space) 80%, transparent);
+  }
+
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  :lang(en) .display-1 {
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.3vw, 3rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  :lang(en) .display-2 {
+    line-height: 1.08;
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* the step being told: a rounded card like a page of a picture book */
+  .step-card {
+    max-width: 30rem;
+    padding: 1rem 1.25rem 1.1rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, #1c1752 72%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+    text-shadow: none;
+    backdrop-filter: blur(6px);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.3;
+    color: var(--color-sun);
+  }
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  :lang(en) .step-body {
+    line-height: 1.55;
+  }
+  @media (min-width: 768px) {
+    .step-body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* step markers: little moons that fill in as the story goes on */
+  .step-dot {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-muted);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      transform 200ms ease;
+  }
+  .step-dot[data-done]::before {
+    background: var(--color-muted);
+  }
+  .step-dot[aria-current]::before {
+    background: var(--color-sun);
+    border-color: var(--color-sun);
+    transform: scale(1.3);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-sun) 60%, transparent);
+  }
+
+  .fact {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  }
+  .fact-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--color-earth);
+    color: var(--color-space);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-shadow: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-muted) 45%, transparent);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    text-shadow: none;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-space);
+    box-shadow: 0 6px 28px -8px
+      color-mix(in srgb, var(--color-sun) 70%, transparent);
+  }
+  .btn-sun:hover {
+    background: #ffd36e;
+  }
+  .btn-line {
+    border: 2px solid color-mix(in srgb, var(--color-muted) 55%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* names floating next to things in the 3D scene */
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    padding: 0.15rem 0.75rem 0.2rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-space) 72%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-muted) 50%, transparent);
+    user-select: none;
+  }
+  .label-sun {
+    border-color: var(--color-sun);
+    color: var(--color-sun);
+  }
+  /* sits just right of the glowing pin on the globe */
+  .label-thai {
+    border-color: var(--color-copper);
+    translate: calc(50% + 0.85rem) 0;
+  }
+  @media (max-width: 767px) {
+    .label-thai {
+      translate: calc(-50% - 0.85rem) 0;
+    }
+  }
+  .label-shadow {
+    border-color: color-mix(in srgb, var(--color-muted) 80%, transparent);
+  }
+
+  /* loading: a moon going through its phases */
+  .loader-moon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--color-moon);
+    box-shadow: inset -1.5rem 0 0 0 var(--color-space);
+    animation: phases 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes phases {
+    from {
+      box-shadow: inset 1.5rem 0 0 0 var(--color-space);
+    }
+    to {
+      box-shadow: inset -1.5rem 0 0 0 var(--color-space);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-moon {
+      animation: none;
+    }
+  }
+
+  .tips {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 32rem;
+  }
+  .tips li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .tips li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.62em;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+  }
+  .svg-note {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    fill: var(--color-muted);
+  }
+
+  .compare {
+    width: 100%;
+    max-width: 40rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .compare th,
+  .compare td {
+    padding: 0.7rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1.5px solid
+      color-mix(in srgb, var(--color-muted) 22%, transparent);
+  }
+  .compare thead th {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .compare tbody th {
+    font-weight: 600;
+    color: var(--color-muted);
+    width: 30%;
+  }
+
+  /* the playground */
+  .play-panel {
+    max-width: 30rem;
+  }
+  .segmented {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #1c1752 80%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-muted) 28%, transparent);
+  }
+  .segmented button {
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-space);
+  }
+  .orbit-slider {
+    appearance: none;
+    height: 2.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .orbit-slider::-webkit-slider-runnable-track {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      #2a2457,
+      var(--color-moon) 50%,
+      #2a2457
+    );
+  }
+  .orbit-slider::-moz-range-track {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      #2a2457,
+      var(--color-moon) 50%,
+      #2a2457
+    );
+  }
+  .orbit-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.9rem;
+    height: 1.9rem;
+    margin-top: -0.65rem;
+    border-radius: 999px;
+    background: var(--color-moon);
+    border: 3px solid var(--color-space);
+    box-shadow: 0 0 0 2px var(--color-sun);
+  }
+  .orbit-slider::-moz-range-thumb {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: var(--color-moon);
+    border: 3px solid var(--color-space);
+    box-shadow: 0 0 0 2px var(--color-sun);
+  }
+  .status {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    min-height: 2.8em;
+  }
+  .status[data-kind="solar"] {
+    color: var(--color-sun);
+  }
+  .status[data-kind="lunar"] {
+    color: var(--color-copper);
+  }
+  .status[data-kind="miss"] {
+    color: var(--color-earth);
+  }
+
+  /* the quiz */
+  .quiz-card {
+    padding: 1rem 1.15rem 0.6rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, #1c1752 70%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-muted) 24%, transparent);
+    text-shadow: none;
+  }
+  .quiz-q {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .quiz-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+    color: var(--color-space);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transform: translateY(0.1em);
+  }
+  .answer {
+    min-height: 2.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-muted) 35%, transparent);
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .answer:disabled {
+    opacity: 0.45;
+  }
+  .answer[data-result="right"] {
+    border-color: var(--color-earth);
+    background: color-mix(in srgb, var(--color-earth) 18%, transparent);
+  }
+  .answer[data-result="wrong"] {
+    border-color: var(--color-copper);
+    background: color-mix(in srgb, var(--color-copper) 14%, transparent);
+  }
+}
