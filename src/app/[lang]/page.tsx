@@ -239,7 +239,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 className="btn btn-sun"
-                href="https://www.narit.or.th"
+                href={`https://www.narit.or.th/${lang}`}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -249,15 +249,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {t.again}
               </a>
             </div>
-            <p className="mt-10 text-sm text-muted">
-              {t.madeBy}{" "}
+            {/* the maker's name hides behind a tiny eclipse until you hover it */}
+            <p className="credit mt-12">
               <a
-                className="text-ink underline decoration-muted/60 underline-offset-4 hover:decoration-ink"
+                className="credit-link"
                 href={AUTHOR.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                {AUTHOR.name}
+                <svg
+                  viewBox="0 0 32 32"
+                  width="20"
+                  height="20"
+                  aria-hidden
+                  className="credit-mark"
+                >
+                  <circle cx="16" cy="16" r="12" fill="#ffc23d" />
+                  <circle
+                    className="credit-moon"
+                    cx="21"
+                    cy="12.5"
+                    r="10.5"
+                    fill="#0e0b2b"
+                  />
+                </svg>
+                <span className="credit-text">
+                  {t.madeBy} <span className="credit-name">{AUTHOR.name}</span>
+                </span>
               </a>
             </p>
           </div>
